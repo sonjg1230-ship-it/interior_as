@@ -4,11 +4,6 @@ export function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-300 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-block bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl mb-6">
-          ※ 본 행사는 아파트 관리사무소측과 아무 관계가 없는 입주민 대상
-          공동구매 및 AS 안내입니다.
-        </div>
-
         <h3 className="text-white font-extrabold text-xl sm:text-2xl lg:text-3xl mb-2">
           인테리어 AS 서비스 센터 (세종점)
         </h3>
