@@ -1,0 +1,8 @@
+{
+  "name": "인테리어 AS 서비스 센터 (세종점) - 공동구매 & 일반 AS 접수",
+  "description": "아파트 입주민 대상 공동구매(경첩 교체, 부분 도배, 작은방 실링팬, 결로·난방엑셀검사) 및 일반 생활 인테리어 AS 간편 사진 문자 접수 페이지",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

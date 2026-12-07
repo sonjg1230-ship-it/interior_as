@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인테리어 AS 서비스 센터 (세종점) - 공동구매 & 일반 AS 접수</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Noto Sans KR 대체용 Inter/Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F2537',
+                            blue: '#1E40AF',
+                            accent: '#E11D48',
+                            gold: '#D97706',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            word-break: keep-all;
+            overflow-x: hidden;
+        }
+        .hero-pattern {
+            background-color: #0F2537;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media (hover: hover) {
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+        /* 모바일 하단 안전 영역 대응 */
+        .pb-safe {
+            padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+        }
+        /* 토스트 메시지 애니메이션 */
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast-show {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased pb-24 lg:pb-0">
+
+    <!-- 상단 고정 네비게이션 바 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2.5 sm:space-x-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                    <i class="fa-solid fa-house-chimney-crack"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-brand-navy text-base sm:text-lg lg:text-xl tracking-tight block leading-none">인테리어 AS 서비스 센터</span>
+                    <span class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 block">세종점 · 대전 · 청주 · 천안 공식 지점</span>
+                </div>
+            </a>
+            
+            <!-- PC/태블릿 네비게이션 -->
+            <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm lg:text-base font-semibold text-slate-600">
+                <a href="#group-buy" class="hover:text-brand-blue transition py-2">공동구매 특가</a>
+                <a href="#general-as" class="hover:text-brand-blue transition py-2">일반 AS 항목</a>
+                <a href="#process" class="hover:text-brand-blue transition py-2">간편 문자접수</a>
+                <a href="tel:010-3851-0482" class="bg-brand-navy hover:bg-slate-800 text-white px-4 lg:px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm text-sm lg:text-base">
+                    <i class="fa-solid fa-phone text-xs"></i>
+                    <span>010-3851-0482</span>
+                </a>
+            </nav>
+
+            <!-- 모바일 우측 배지 -->
+            <div class="md:hidden shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600 mr-1.5 animate-pulse"></span>
+                    공동구매 접수중
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 (모바일: 중앙 정렬 / PC: 2단 스플릿 레이아웃) -->
+    <section class="hero-pattern text-white pt-10 pb-14 sm:pt-16 sm:pb-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- 좌측 메인 카피 영역 (PC 7컬럼) -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-300 mb-5 sm:mb-6">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>아파트 입주민 특별 공동구매 & 생활 인테리어 수리 집중 기간</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-snug sm:leading-tight lg:leading-[1.2] mb-4 sm:mb-6">
+                        우리 집 사소한 고장부터<br class="sm:hidden"> 전문 시공까지,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300">출장비 없이</span> 투명하게 해결하세요!
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal">
+                        "이런 작은 것도 수리해 줄까?" 고민하지 마세요.<br class="hidden sm:inline">
+                        싱크대 경첩 1개 교체부터 실링팬 설치, 난방 열화상 정밀 점검까지<br class="hidden sm:inline">
+                        <strong class="text-white font-semibold">세종·대전·청주·천안</strong> 전문 엔지니어가 직접 방문합니다.
+                    </p>
+
+                    <!-- 메인 CTA 버튼 -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#process" class="px-6 sm:px-8 py-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold rounded-xl text-base lg:text-lg shadow-lg shadow-rose-900/40 transition flex items-center justify-center gap-2.5 min-h-[52px]">
+                            <i class="fa-solid fa-comment-sms text-xl"></i>
+                            <span>사진 보내고 무료 견적 받기</span>
+                        </a>
+                        <a href="tel:010-3851-0482" class="px-6 sm:px-8 py-4 bg-white text-brand-navy hover:bg-slate-100 active:scale-[0.99] font-bold rounded-xl text-base lg:text-lg shadow-lg transition flex items-center justify-center gap-2.5 min-h-[52px]">
+                            <i class="fa-solid fa-phone-volume text-brand-blue"></i>
+                            <span>010-3851-0482 전화상담</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 우측 핵심 신뢰 요약 카드 (PC 5컬럼 / 모바일 하단 3열 그리드) -->
+                <div class="lg:col-span-5">
+                    <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-5 flex flex-col lg:flex-row items-center lg:items-center text-center lg:text-left gap-2 lg:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg sm:text-2xl shrink-0">
+                                <i class="fa-solid fa-won-sign"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm sm:text-base lg:text-lg text-white">출장비 0원 무료 방문</div>
+                                <div class="text-[11px] sm:text-xs lg:text-sm text-slate-300 mt-0.5">부담 없는 방문 견적 서비스</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-5 flex flex-col lg:flex-row items-center lg:items-center text-center lg:text-left gap-2 lg:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-lg sm:text-2xl shrink-0">
+                                <i class="fa-regular fa-credit-card"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm sm:text-base lg:text-lg text-white">카드 결제 100% 가능</div>
+                                <div class="text-[11px] sm:text-xs lg:text-sm text-slate-300 mt-0.5">투명한 정찰제 및 영수증 발행</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-5 flex flex-col lg:flex-row items-center lg:items-center text-center lg:text-left gap-2 lg:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-lg sm:text-2xl shrink-0">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm sm:text-base lg:text-lg text-white">사진 1장으로 간편 접수</div>
+                                <div class="text-[11px] sm:text-xs lg:text-sm text-slate-300 mt-0.5">문자 발송 시 순차적 빠른 상담</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 공동구매 4대 특별 혜택 섹션 -->
+    <section id="group-buy" class="py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="text-center mb-10 sm:mb-14">
+            <span class="text-brand-blue font-bold text-xs sm:text-sm tracking-wider uppercase bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100">SPECIAL GROUP BUY</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy mt-3.5 mb-3">입주민 공동구매 4대 핵심 품목</h2>
+            <p class="text-slate-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">공동구매 기간에만 적용되는 합리적인 단가로 우리 집 불편함을 한 번에 해결하세요.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            
+            <!-- 공구 1: 경첩 교체 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
+                <div>
+                    <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-amber-400 text-slate-900 font-extrabold text-xs px-2.5 py-1 rounded-md shrink-0">공구 01</span>
+                            <h3 class="font-bold text-base sm:text-lg lg:text-xl">가구 · 싱크대 경첩 교체</h3>
+                        </div>
+                        <i class="fa-solid fa-door-open text-slate-400 text-xl"></i>
+                    </div>
+                    
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-100">
+                            <p class="text-xs sm:text-sm font-bold text-rose-600 mb-3 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <span>경첩 교체 시기 자가진단 체크리스트</span>
+                            </p>
+                            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-brand-blue mt-1.5 text-xs shrink-0"></i>
+                                    <span>도어를 열고 닫을 때 <strong>삐걱거리는 소음</strong>이 납니다.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-brand-blue mt-1.5 text-xs shrink-0"></i>
+                                    <span>문짝의 수평이 맞지 않아 <strong>기우뚱거리거나 처집니다.</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-brand-blue mt-1.5 text-xs shrink-0"></i>
+                                    <span>습기로 인해 <strong>경첩 부위가 녹슬고 부식</strong>되었습니다.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 sm:px-6 lg:px-7 pb-5 sm:pb-6 lg:pb-7 pt-1">
+                    <div class="bg-rose-50 border border-rose-100 rounded-xl p-4 sm:p-5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-rose-600 block">자재비 + 시공비 모두 포함</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-800">개당 정찰가 시공</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-rose-600">5,000<span class="text-base sm:text-lg font-bold">원</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공구 2: 도배 AS -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
+                <div>
+                    <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-amber-400 text-slate-900 font-extrabold text-xs px-2.5 py-1 rounded-md shrink-0">공구 02</span>
+                            <h3 class="font-bold text-base sm:text-lg lg:text-xl">부분 도배 AS 및 보수</h3>
+                        </div>
+                        <i class="fa-solid fa-paint-roller text-slate-400 text-xl"></i>
+                    </div>
+
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-100">
+                            <p class="text-xs sm:text-sm font-bold text-brand-blue mb-3 flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>이런 벽지 손상, 감쪽같이 복원합니다</span>
+                            </p>
+                            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-brand-blue mt-1.5 text-xs shrink-0"></i>
+                                    <span>가구 이동 중 찍히거나 <strong>찢어진 벽지 부분 보수</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-brand-blue mt-1.5 text-xs shrink-0"></i>
+                                    <span>이음새가 벌어지거나 <strong>들뜨고 우는 현상</strong> 재시공</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-brand-blue mt-1.5 text-xs shrink-0"></i>
+                                    <span>전체 도배가 부담스러울 때 <strong>필요한 면만 합리적 시공</strong></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 sm:px-6 lg:px-7 pb-5 sm:pb-6 lg:pb-7 pt-1">
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 sm:p-5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-blue block">손상 부위 사진 전송 시</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-800">맞춤 부분 보수 견적</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-base sm:text-lg lg:text-xl font-extrabold text-brand-blue">사진 접수 후 안내</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공구 3: 작은방 실링팬 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
+                <div>
+                    <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-amber-400 text-slate-900 font-extrabold text-xs px-2.5 py-1 rounded-md shrink-0">공구 03</span>
+                            <h3 class="font-bold text-base sm:text-lg lg:text-xl">작은방 실링팬 풀패키지</h3>
+                        </div>
+                        <i class="fa-solid fa-fan text-slate-400 text-xl"></i>
+                    </div>
+
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <p class="text-sm sm:text-base text-slate-600 mb-4 leading-relaxed">
+                            사계절 공기 순환과 냉난방비 절감 효과를 동시에! 안전을 최우선으로 하는 <strong>정석 보강 시공</strong>을 원칙으로 합니다.
+                        </p>
+                        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-100 space-y-2.5 text-sm sm:text-base">
+                            <div class="flex items-center gap-2.5 text-slate-800 font-medium">
+                                <span class="w-5 h-5 rounded-full bg-brand-navy text-white text-xs flex items-center justify-center shrink-0">1</span>
+                                <span>작은방 전용 실링팬 제품 포함</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-slate-800 font-medium">
+                                <span class="w-5 h-5 rounded-full bg-brand-navy text-white text-xs flex items-center justify-center shrink-0">2</span>
+                                <span>안전한 <strong>상시전기 배선 작업</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-slate-800 font-medium">
+                                <span class="w-5 h-5 rounded-full bg-brand-navy text-white text-xs flex items-center justify-center shrink-0">3</span>
+                                <span>흔들림 없는 <strong>천장 합판 보강 + FRP 마감판</strong></span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3">※ 도배비 없음 / 매립등 시공 필요 시 별도 시공</p>
+                    </div>
+                </div>
+
+                <div class="px-5 sm:px-6 lg:px-7 pb-5 sm:pb-6 lg:pb-7 pt-1">
+                    <div class="bg-rose-50 border border-rose-100 rounded-xl p-4 sm:p-5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-rose-600 block">제품 + 보강 + 배선 올인원</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-800">공동구매 특가</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-rose-600">30만원대</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공구 4: 결로점검 및 난방엑셀검사 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
+                <div>
+                    <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-amber-400 text-slate-900 font-extrabold text-xs px-2.5 py-1 rounded-md shrink-0">공구 04</span>
+                            <h3 class="font-bold text-base sm:text-lg lg:text-xl">결로점검 및 난방엑셀검사</h3>
+                        </div>
+                        <i class="fa-solid fa-temperature-half text-slate-400 text-xl"></i>
+                    </div>
+
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <p class="text-sm sm:text-base text-slate-600 mb-4 leading-relaxed">
+                            눈에 보이지 않는 벽체 속 단열 불량과 바닥 난방 배관의 이상 유무를 <strong>전문 열화상 장비</strong>로 정밀 진단합니다.
+                        </p>
+                        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-100 space-y-3 text-sm sm:text-base text-slate-700">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-magnifying-glass-chart text-brand-blue mt-1 shrink-0"></i>
+                                <span><strong>결로·곰팡이 원인 정밀 진단:</strong> 단열재 누락 및 냉기 유입 구간 열화상 촬영</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-fire-flame-curved text-rose-500 mt-1 shrink-0"></i>
+                                <span><strong>난방 엑셀 배관 검사:</strong> 방별 편난방, 배관 막힘 및 누수 의심 구간 확인</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 sm:px-6 lg:px-7 pb-5 sm:pb-6 lg:pb-7 pt-1">
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 sm:p-5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-blue block">겨울철·환절기 필수 점검</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-800">정밀 장비 진단 서비스</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-base sm:text-lg lg:text-xl font-extrabold text-brand-blue">사전 예약 접수중</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 일반 AS 9대 항목 섹션 -->
+    <section id="general-as" class="bg-white py-12 sm:py-16 lg:py-24 border-y border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-4">
+                <div>
+                    <span class="text-emerald-700 font-bold text-xs sm:text-sm tracking-wider uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">GENERAL REPAIR SERVICE</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy mt-3.5">공동구매 외 <span class="text-brand-blue">일반 AS</span>도 한 번에!</h2>
+                    <p class="text-slate-600 text-sm sm:text-base lg:text-lg mt-2">생활 속 불편한 모든 집수리, 여러 업체를 부를 필요 없이 한 번에 해결해 드립니다.</p>
+                </div>
+                <div class="bg-slate-100 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2.5 self-start lg:self-auto shrink-0">
+                    <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
+                    <span>사진 접수 및 방문 견적 (출장비 없음 / 카드 가능)</span>
+                </div>
+            </div>
+
+            <!-- 9개 항목 반응형 그리드 (모바일 1~2열 / 태블릿~PC 3열) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">01</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">걸레받이 교체</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">02</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">가구 푸쉬(빠찌링) 교체</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">03</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">실리콘 코킹 시공</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">04</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">방문·가구 손잡이</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">05</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">문선·문틀 보수</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">06</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">타일 깨짐·들뜸 보수</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">07</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">마루 찍힘·틈새 보수</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-brand-blue transition flex items-center gap-3.5">
+                    <span class="w-8 h-8 rounded-lg bg-brand-navy text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">08</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base lg:text-lg">도배 부분·전체 시공</span>
+                </div>
+                <div class="p-4 sm:p-5 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-50 transition flex items-center gap-3.5 sm:col-span-2 lg:col-span-1">
+                    <span class="w-8 h-8 rounded-lg bg-brand-blue text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">09</span>
+                    <span class="font-bold text-brand-blue text-sm sm:text-base lg:text-lg">기타 생활 인테리어 AS 일체</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 빠르고 정확한 문자 접수 안내 & 간편 양식 생성기 -->
+    <section id="process" class="py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="text-center mb-10 sm:mb-12">
+            <span class="text-rose-600 font-bold text-xs sm:text-sm tracking-wider uppercase bg-rose-50 px-3.5 py-1.5 rounded-full border border-rose-100">HOW TO APPLY</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy mt-3.5 mb-3">가장 빠르게 상담받는 방법</h2>
+            <p class="text-slate-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
+                접수 기간 중 <strong>경첩, 실링팬 및 일반 AS</strong> 문의가 매우 많습니다.<br class="hidden sm:inline">
+                아래 양식대로 문자와 현장 사진을 보내주시면 <strong>접수 순서대로 순차 연락</strong>드립니다.
+            </p>
+        </div>
+
+        <!-- 3단계 프로세스 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mb-10 sm:mb-12">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 text-center flex flex-col items-center">
+                <div class="w-11 h-11 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-3.5 text-base">1</div>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-1.5">현장 사진 촬영</h3>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">AS 받으실 부위를 가까이 1장, 전체 구도로 1장 여러 장 찍어주세요.</p>
+            </div>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 text-center flex flex-col items-center">
+                <div class="w-11 h-11 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center mb-3.5 text-base">2</div>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-1.5">문자 발송</h3>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed"><strong>아파트명, 동·호수, 내용</strong>과 함께 찍은 사진을 문자로 보내주세요.</p>
+            </div>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 text-center flex flex-col items-center">
+                <div class="w-11 h-11 rounded-full bg-brand-blue text-white font-extrabold flex items-center justify-center mb-3.5 text-base">3</div>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-1.5">순차 안내 및 방문</h3>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">담당자가 사진 확인 후 견적 안내 및 방문 일정을 잡아드립니다.</p>
+            </div>
+        </div>
+
+        <!-- 인터랙티브 문자 접수 양식 도우미 -->
+        <div class="bg-white rounded-2xl border-2 border-brand-navy/15 shadow-lg overflow-hidden">
+            <div class="bg-brand-navy text-white px-5 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-pen-to-square text-amber-400 text-lg"></i>
+                    <span class="font-bold text-base sm:text-lg lg:text-xl">간편 문자 접수 양식 만들기</span>
+                </div>
+                <span class="text-xs bg-white/15 px-3 py-1 rounded-full text-slate-200">입력 후 바로 문자 전송</span>
+            </div>
+            
+            <div class="p-5 sm:p-8 lg:p-10 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                        <label for="aptName" class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">아파트명 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="aptName" placeholder="예: 호려울마을 0단지" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm sm:text-base transition min-h-[48px]">
+                    </div>
+                    <div>
+                        <label for="aptUnit" class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">동 / 호수 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="aptUnit" placeholder="예: 101동 1204호" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm sm:text-base transition min-h-[48px]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2.5">희망하시는 AS 항목 선택 (중복 선택 가능)</label>
+                    <div class="flex flex-wrap gap-2 sm:gap-2.5" id="serviceTags">
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">경첩 교체(5,000원)</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">도배 AS</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">작은방 실링팬</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">결로/난방엑셀검사</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">실리콘 시공</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">걸레받이/문선</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">타일/마루 보수</button>
+                        <button type="button" onclick="toggleTag(this)" class="tag-btn px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-blue active:scale-95 transition min-h-[42px]">기타 일반 AS</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="memoText" class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">상세 증상 메모 (선택)</label>
+                    <input type="text" id="memoText" placeholder="예: 싱크대 하부장 경첩 2개 처짐, 안방 화장실 실리콘 곰팡이" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-blue-100 outline-none text-sm sm:text-base transition min-h-[48px]">
+                </div>
+
+                <!-- 안내 문구 -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
+                    <i class="fa-solid fa-lightbulb text-amber-600 mt-0.5 text-base shrink-0"></i>
+                    <span>모바일에서 문자 앱이 열리면 <strong>[사진 첨부(+)]</strong> 버튼을 눌러 <strong>AS 받으실 현장 사진 여러 장</strong>을 함께 첨부해 발송해 주세요! (PC 이용 시 양식 복사 후 문자로 발송해 주세요)</span>
+                </div>
+
+                <!-- 액션 버튼 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                    <button type="button" onclick="sendSMS()" class="w-full py-4 bg-brand-blue hover:bg-blue-800 active:scale-[0.99] text-white font-bold rounded-xl text-sm sm:text-base lg:text-lg shadow-md transition flex items-center justify-center gap-2.5 min-h-[54px]">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>작성 내용으로 문자 보내기</span>
+                    </button>
+                    <button type="button" onclick="copyText()" class="w-full py-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold rounded-xl text-sm sm:text-base lg:text-lg transition flex items-center justify-center gap-2.5 min-h-[54px]">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>접수 양식 & 번호 복사하기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 하단 푸터 & 공식 지점 안내 -->
+    <footer class="bg-slate-900 text-slate-300 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl mb-6">
+                ※ 본 행사는 아파트 관리사무소측과 아무 관계가 없는 입주민 대상 공동구매 및 AS 안내입니다.
+            </div>
+
+            <h3 class="text-white font-extrabold text-xl sm:text-2xl lg:text-3xl mb-2">인테리어 AS 서비스 센터 (세종점)</h3>
+            <p class="text-slate-400 text-sm sm:text-base mb-8">
+                인테리어 AS 서비스 센터는 <strong class="text-white">세종점 · 대전점 · 청주점 · 천안점</strong>과 함께합니다.
+            </p>
+
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 max-w-md mx-auto mb-8">
+                <span class="text-xs sm:text-sm text-slate-400 block mb-1.5">세종점 직통 담당자 번호 (문자/전화)</span>
+                <a href="tel:010-3851-0482" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-amber-400 tracking-wider hover:underline inline-block py-1">
+                    010-3851-0482
+                </a>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2">출장비 무료 · 방문 견적 · 카드 결제 가능</p>
+            </div>
+
+            <p class="text-xs text-slate-500">
+                &copy; 인테리어 AS 서비스 센터 세종점. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- PC 전용 우측 하단 퀵 상담 플로팅 위젯 -->
+    <div class="hidden lg:flex fixed bottom-8 right-8 z-50 flex-col items-end gap-3">
+        <div class="bg-white border border-slate-200 shadow-2xl rounded-2xl p-4 w-64">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">빠른 상담 안내</span>
+                <span class="text-[11px] text-slate-400">출장비 무료</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-2">직통 번호로 현장 사진을 보내주시면 순차 안내해 드립니다.</p>
+            <div class="font-extrabold text-lg text-brand-navy tracking-tight mb-3">010-3851-0482</div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="copyPhoneOnly()" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-lg transition">
+                    번호 복사
+                </button>
+                <a href="#process" class="py-2 px-3 bg-brand-blue hover:bg-blue-800 text-white font-bold text-xs rounded-lg text-center transition">
+                    양식 작성
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모바일/태블릿 전용 하단 고정 플로팅 바 -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2.5 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+        <div class="max-w-xl mx-auto grid grid-cols-2 gap-2.5">
+            <a href="tel:010-3851-0482" class="flex items-center justify-center gap-2 py-3.5 rounded-xl bg-brand-navy text-white font-bold text-sm sm:text-base active:scale-[0.98] transition min-h-[48px]">
+                <i class="fa-solid fa-phone"></i>
+                <span>전화 상담</span>
+            </a>
+            <a href="#process" class="flex items-center justify-center gap-2 py-3.5 rounded-xl bg-rose-600 text-white font-bold text-sm sm:text-base active:scale-[0.98] transition min-h-[48px]">
+                <i class="fa-solid fa-camera"></i>
+                <span>사진 문자 접수</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 커스텀 토스트 메시지 박스 -->
+    <div id="toast" class="fixed bottom-24 lg:bottom-10 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-full shadow-xl text-xs sm:text-sm font-medium items-center gap-2 max-w-[90vw] text-center">
+        <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+        <span id="toastMsg">복사되었습니다.</span>
+    </div>
+
+    <script>
+        const PHONE_NUMBER = '010-3851-0482';
+        const selectedTags = new Set();
+// ... existing code ... -->
+        // 클립보드 복사 (iFrame 환경 호환 execCommand 사용)
+        function copyText() {
+            const msg = `담당자 번호: ${PHONE_NUMBER}\n\n` + buildMessage();
+            copyToClipboard(msg, '번호와 접수 양식이 복사되었습니다!');
+        }
+
+        // PC 위젯용 전화번호만 복사
+        function copyPhoneOnly() {
+            copyToClipboard(PHONE_NUMBER, '담당자 번호(010-3851-0482)가 복사되었습니다!');
+        }
+
+        function copyToClipboard(text, successMessage) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('복사에 실패했습니다. 번호를 직접 확인해 주세요.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 알림 토스트 표시
+// ... existing code ... -->
